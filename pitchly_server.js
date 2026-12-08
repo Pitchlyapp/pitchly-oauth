@@ -19,7 +19,8 @@ OAuth.registerService('pitchly', 2, null, async (query) => {
     tier: identity.viewer.tier,
     tierSettings: identity.viewer.tierSettings,
     organizationId: identity.organization.id,
-    accessToken: OAuth.sealSecret(accessTokenResponse.access_token)
+    accessToken: OAuth.sealSecret(accessTokenResponse.access_token),
+    addinEnabled: identity.organization.addinEnabled
   };
   
   if (typeof accessTokenResponse.expires_in=="number") {
@@ -123,6 +124,7 @@ const getIdentity = async (config, accessToken) => {
         query: `{
           organization {
             id
+            addinEnabled
           }
           viewer {
             person {
